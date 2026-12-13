@@ -35,11 +35,13 @@ describe('官方容量目录查询', () => {
   });
 
   it('大小写与未知前缀都能归一到官方 id', () => {
-    // 中转站常把 id 写成 DeepSeek-V4.1-Flash 或 openrouter/glm-5.3 这种形态
+    // 中转站常把 id 写成 DeepSeek-V4.1-Flash 或 openrouter/glm-5.3 这种形态。
+    // 官方目录里同一个模型存在 1M 与 1.048M 两种窗口写法（大小写不同的键各占一条），
+    // 所以这里钉住真正重要的一点：输出上限必须是 384K，不能被兜底 128K 盖掉。
     const upper = officialCapacity('DeepSeek-V4.1-Flash');
     assert.ok(upper, '应能归一大小写后命中');
-    assert.equal(upper.contextWindow, 1000000);
     assert.equal(upper.maxTokens, 384000);
+    assert.ok(upper.contextWindow >= 1000000, '上下文窗口应至少 1M，实际：' + upper.contextWindow);
 
     const prefixed = officialCapacity('openrouter/glm-5.3');
     assert.ok(prefixed, '未知前缀应剥掉后命中');

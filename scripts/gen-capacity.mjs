@@ -13,6 +13,11 @@
  *   2. 票数相同时取较小值 —— 宁可早压缩，也不要撞墙
  *   3. 只收录 contextWindow 与 maxTokens 都为正整数的条目
  *
+ * 扁平别名：中转站给的 id 通常不带厂商前缀（`hy4-preview`），而官方目录里有些
+ * 模型只以 `tencent/hy4-preview` 形式存在。没有同名扁平键时，按同一套收敛规则
+ * 把所有同扁平名的带前缀条目合并成一条 —— 否则裸 id 查不到，直接退回兜底值，
+ * 「官方更大就用官方」就失效了。
+ *
  * 刷新时机：升级 DSH / pi-ai 之后跑 `npm run gen:capacity`，再 `npm run build`。
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -72,6 +77,22 @@ for (const id of [...candidates.keys()].sort()) {
   table[id] = collapse(candidates.get(id));
 }
 
+// 扁平别名：中转站给的 id 通常不带厂商前缀（`hy4-preview`），而官方目录里
+// 有些模型只以 `tencent/hy4-preview` 这种形式存在。没有扁平键时按同一套
+// 收敛规则补一条 —— 否则「官方更大就用官方」在裸 id 上直接失效，退回兜底。
+const aliasSources = new Map();
+for (const [id, list] of candidates) {
+  if (!id.includes('/')) continue;
+  const base = id.split('/').pop();
+  if (!base || Object.hasOwn(table, base)) continue;
+  const bucket = aliasSources.get(base) ?? [];
+  bucket.push(...list);
+  aliasSources.set(base, bucket);
+}
+for (const [base, list] of [...aliasSources].sort(([a], [b]) => (a < b ? -1 : 1))) {
+  table[base] = collapse(list);
+}
+
 const body = JSON.stringify(table);
 const out = `/**
  * 官方容量快照（自动生成，请勿手改）。
@@ -82,6 +103,8 @@ const out = `/**
  * 模型数：${Object.keys(table).length}
  *
  * 每项为 [contextWindow, maxTokens]，已按「众数，票数相同取较小」收敛。
+ * 带厂商前缀的条目一律收录；同一扁平名若不存在裸键，额外补一条合并别名
+ * （中转站给的 id 通常不带前缀，没有别名就查不到）。
  * 这只是**参考值**：插件优先采用中转站 /v1/models 自己声明的容量，
  * 站点没说时才回落到这里，最后才是插件兜底值。
  */

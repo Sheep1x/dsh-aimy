@@ -56,6 +56,7 @@ DSH（DeepSeek Harness）插件 **dsh-Aimy**：解决中转站多分组多倍率
 - ✅ 余额桥：装 [dsh-pet](https://github.com/PC2005-cloud/dsh-pet) 时，宠物的「查看余额」直接读本站额度
 - ✅ 分组信息缓存（TTL 5 分钟 + stale-while-revalidate），面板热路径 1–8ms
 - ✅ 已发布 npm：`dsh-aimy`
+- ✅ 0.8.0 起适配 DSH 0.3.x：客户端跑 React 19.3、官方容量快照升到 pi-ai 1.9.0（1808 条）
 
 ## 安装
 
@@ -211,6 +212,11 @@ DSH 的选择器策略，本插件不代替用户做这个决定。
 环境变量兜底重新生效。
 
 ## 兼容范围（重要）
+
+**DSH 版本**：`engines.dsh = ">=0.2.1-rc.2 <0.4.0-0"`。DSH 的插件兼容闸门先读 `engines.dsh`，
+没有它才去读 `@deepseek-ai/*` 的 peerDependencies（见 `dsh-app-boot` 的 `plugin-compatibility.ts`）。
+0.8.0 起同时适配 0.2.x 与 0.3.x —— 客户端在 0.2.3 起跑的是 React 19.3 运行时，本插件不带自带 React 副本，
+`react` 在浏览器构建里保持 external，因此两种宿主都能加载。
 
 | 站点能力 | 支持情况 |
 |---|---|
@@ -557,7 +563,10 @@ npm run build           # 重新打包 lib/
 ```
 
 生成规则：同 id 在多个官方 provider 下有不同值时取**众数，票数相同取较小**
-（宁可早压缩，也不要撞墙）。为什么快照而不是运行时读：插件跑在 DSH 宿主里，
+（宁可早压缩，也不要撞墙）。中转站给的 id 通常不带厂商前缀，所以官方目录里只以
+`tencent/hy4-preview` 这种带前缀形式存在的模型，会**额外补一条扁平别名**（`hy4-preview`），
+否则「官方更大就用官方」在裸 id 上直接失效、退回兜底值。别名按同一套收敛规则合并所有
+同扁平名的带前缀条目。为什么快照而不是运行时读：插件跑在 DSH 宿主里，
 profile 的 `node_modules` 顶层没有 `@earendil-works/pi-ai`（它是 `dsh-llm-pi-ai` 的依赖），
 动态 import 会解析失败并整体退化成兜底值；直接打包又是 5.5MB。
 

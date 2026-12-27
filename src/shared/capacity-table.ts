@@ -2,8 +2,8 @@
  * 官方容量快照（自动生成，请勿手改）。
  *
  * 生成命令：npm run gen:capacity
- * 来源：@earendil-works/pi-ai@1.9.0 的内置模型目录
- * 生成日期：2026-12-13
+ * 来源：宿主安装面 D:\Program Files\DeepSeek Harness\resources\app.asar 内的 @earendil-works/pi-ai@1.9.0
+ * 生成日期：2026-12-27
  * 模型数：1808
  *
  * 每项为 [contextWindow, maxTokens]，已按「众数，票数相同取较小」收敛。

@@ -57,6 +57,9 @@ DSH（DeepSeek Harness）插件 **dsh-Aimy**：解决中转站多分组多倍率
 - ✅ 分组信息缓存（TTL 5 分钟 + stale-while-revalidate），面板热路径 1–8ms
 - ✅ 已发布 npm：`dsh-aimy`
 - ✅ 0.8.0 起适配 DSH 0.3.x：客户端跑 React 19.3、官方容量快照升到 pi-ai 1.9.0（1808 条）
+- ✅ 0.9.0 起不再随 DSH 版本手工适配：`engines.dsh` 放宽到 `<1.0.0-0`，
+  `npm run check:host` 直接对着运行中的安装面验证插件依赖的每个 API 面，
+  `npm run gen:capacity` 直接读宿主内 pi-ai 目录生成快照
 
 ## 安装
 
@@ -213,10 +216,30 @@ DSH 的选择器策略，本插件不代替用户做这个决定。
 
 ## 兼容范围（重要）
 
-**DSH 版本**：`engines.dsh = ">=0.2.1-rc.2 <0.4.0-0"`。DSH 的插件兼容闸门先读 `engines.dsh`，
+**DSH 版本**：`engines.dsh = ">=0.2.1-rc.2 <1.0.0-0"`。DSH 的插件兼容闸门先读 `engines.dsh`，
 没有它才去读 `@deepseek-ai/*` 的 peerDependencies（见 `dsh-app-boot` 的 `plugin-compatibility.ts`）。
-0.8.0 起同时适配 0.2.x 与 0.3.x —— 客户端在 0.2.3 起跑的是 React 19.3 运行时，本插件不带自带 React 副本，
-`react` 在浏览器构建里保持 external，因此两种宿主都能加载。
+
+上界写成 `<1.0.0-0` 而不是 `0.x` 是有意的：**DSH 在 1.0 之前，版本号跳动不代表插件接口会跟着变。**
+原来钉 `<0.4.0-0` 的结果是，宿主一升到 0.3.0-rc.4，插件明明能跑，却因为声明过时被闸门挡住 ——
+每次都要人工读一遍 upgrade-guide 才知道其实不用改。
+
+现在改成两条判断，都不需要读文档：
+
+```bash
+npm run check:host     # 对着本机正在运行的安装面，逐个验插件依赖的服务/方法/插槽是否还在
+npm run gen:capacity   # 直接读宿主内 pi-ai 的模型目录，重新生成容量快照
+```
+
+- `check:host` 全绿 → 只是声明过时，改 `engines.dsh` 就行，不动代码。
+- `check:host` 打红 → 它会把**具体是哪个服务、哪个方法、哪个插槽不见了**列出来，
+  这时才需要按 `docs/upgrade-guide/` 里对应版本目录改代码。
+
+两个脚本都直接读安装面（桌面版是 `resources/app.asar`，可用 `--host` 指定），
+不依赖仓库里的 devDependency —— 因为只有宿主内那一份才是运行时真正生效的。
+
+客户端侧：0.2.3 起宿主提供 React 19.3 运行时，本插件不打包自带 React 副本，
+`react`/`react-dom`/`react/jsx-runtime` 在浏览器构建里保持 external，
+`peerDependencies.react` 写成 `^18.2.0 || ^19.3.1` —— 两种宿主都能加载，不需要跟着宿主改。
 
 | 站点能力 | 支持情况 |
 |---|---|

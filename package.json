@@ -1,6 +1,6 @@
 {
   "name": "dsh-aimy",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "dsh-Aimy — 解决中转站多分组多倍率不方便管理的问题：提供分组接口的站点可就地切组并同步刷新模型与倍率，缺少该接口的站点自动降级为只读（兼容 new-api / sub2api）",
   "type": "module",
   "main": "lib/index.js",
@@ -27,9 +27,10 @@
   "license": "MIT",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
     "prepack": "node build.mjs",
     "gen:capacity": "node scripts/gen-capacity.mjs",
+    "check:host": "node scripts/check-host.mjs",
     "check:screenshots": "node scripts/check-screenshots.mjs"
   },
   "dsh": {
@@ -42,7 +43,7 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.5 <5.0.0-0",
-    "@deepseek-ai/dsh-llm-pi-ai": ">=0.2.1-rc.2 <0.4.0-0",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.2.1-rc.2 <1.0.0-0",
     "react": "^18.2.0 || ^19.3.1"
   },
   "devDependencies": {
@@ -56,7 +57,7 @@
   "peerDependenciesMeta": {},
   "displayName": "dsh-Aimy",
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.4.0-0",
+    "dsh": ">=0.2.1-rc.2 <1.0.0-0",
     "node": ">=20"
   },
   "repository": {

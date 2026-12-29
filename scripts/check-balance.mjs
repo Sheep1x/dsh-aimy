@@ -14,7 +14,7 @@ if (!match) {
 const key = match[1];
 console.log('key:', key.slice(0, 6) + '...' + key.slice(-4));
 
-const baseURL = process.argv[2] ?? 'https://aimy.sheep1x.top';
+const baseURL = process.argv[2] ?? 'https://aimy.silistep.com';
 const mod = await import('../lib/index.js');
 
 const started = Date.now();

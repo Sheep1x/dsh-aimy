@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-const BASE = (process.argv[2] || 'https://aimy.sheep1x.top').replace(/\/+$/, '');
+const BASE = (process.argv[2] || 'https://aimy.silistep.com').replace(/\/+$/, '');
 
 function readKey(name) {
   const file = join(homedir(), '.dsh', '.credentials.yaml');

@@ -51,7 +51,7 @@ const ctx = new Proxy(base, {
 });
 
 plugin.apply(ctx, {
-  baseURL: 'https://aimy.sheep1x.top',
+  baseURL: 'https://aimy.silistep.com',
   apiKeyRef: 'ONEHUB_API_KEY',
   routeName: 'onehub',
 });
@@ -96,7 +96,7 @@ console.log('--- 直连中转站基准（同一时刻）---');
 for (const path of ['/v1/token/group', '/v1/models']) {
   const t = Date.now();
   try {
-    const r = await fetch('https://aimy.sheep1x.top' + path, { headers: { Authorization: 'Bearer ' + key } });
+    const r = await fetch('https://aimy.silistep.com' + path, { headers: { Authorization: 'Bearer ' + key } });
     await r.text();
     console.log(`  ${path.padEnd(18)} ${String(Date.now() - t).padStart(5)}ms (HTTP ${r.status})`);
   } catch (error) {

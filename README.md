@@ -154,7 +154,7 @@ pnpm add file:D:/openwork/one-hub/dsh-aimy
 
 | Tab | 地址 | 密钥引用 | 路由名 | 显示名 | 能力 |
 |---|---|---|---|---|---|
-| **Aimy-艾米**（默认） | 内置 `https://aimy.sheep1x.top`，**界面只读展示、不可编辑** | `ONEHUB_API_KEY` | `onehub` | Aimy-艾米 | 读模型 + 真实切分组 |
+| **Aimy-艾米**（默认） | 内置 `https://aimy.silistep.com`，**界面只读展示、不可编辑** | `ONEHUB_API_KEY` | `onehub` | Aimy-艾米 | 读模型 + 真实切分组 |
 | **兼容模式** | 用户自填（写入 `$DSH_HOME/dsh-aimy/profiles.json`） | `ONEHUB_COMPAT_API_KEY` | `onehub-compat` | 兼容模式 | 读模型 + 调用；分组接口缺失时自动只读 |
 
 - 两个档案**互相独立**：各自挂各自的 pi-ai 路由，模型选择器里按显示名区分，切 Tab 只是切配置页。
@@ -169,7 +169,7 @@ pnpm add file:D:/openwork/one-hub/dsh-aimy
 - id: dsh-aimy
   name: dsh-aimy
   config:
-    baseURL: https://aimy.sheep1x.top   # 中转站根地址（不要带 /v1）
+    baseURL: https://aimy.silistep.com   # 中转站根地址（不要带 /v1）
     apiKeyRef: ONEHUB_API_KEY           # 凭据引用名
     group: ''                            # 期望分组（空 = 跟随令牌）
     probeModels: false                   # 刷新目录后探测可达性（见下）

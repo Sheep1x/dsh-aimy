@@ -10,7 +10,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const React = require('react');
 
-const RELAY_URL = 'https://aimy.sheep1x.top';
+const RELAY_URL = 'https://aimy.silistep.com';
 
 /** 最小 hook 运行时：状态跨「重渲染」保留，useEffect 只在首帧执行。 */
 function createHookRuntime() {

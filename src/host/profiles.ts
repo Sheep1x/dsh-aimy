@@ -36,7 +36,7 @@ export interface ProfileConfig {
   imageInput: boolean;
 }
 
-export const AIMY_DEFAULT_BASE_URL = 'https://aimy.sheep1x.top';
+export const AIMY_DEFAULT_BASE_URL = 'https://aimy.silistep.com';
 export const AIMY_DEFAULT_DISPLAY_NAME = 'Aimy-艾米';
 export const COMPAT_DISPLAY_NAME = '兼容模式';
 export const COMPAT_KEY_REF = 'ONEHUB_COMPAT_API_KEY';
